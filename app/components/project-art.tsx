@@ -1,0 +1,690 @@
+"use client";
+
+import { useId, type ReactNode } from "react";
+
+/*
+ * Illustrated cover art for each project, drawn as SVG so it stays crisp,
+ * weighs nothing, and shares one visual language with the rest of the site:
+ * a dark canvas, one tinted glow, and a stylised device showing what the
+ * product does. Canvas is 640×420 (same ratio as the original thumbnails).
+ */
+
+export type ArtKey = "sonatrach" | "casnos" | "retain" | "loshmedia" | "evolveflows" | "splitbill";
+
+const W = 640;
+const H = 420;
+const INK = "#f5f5f7";
+const MUTED = "#8e8e93";
+const CARD = "#1c1c1f";
+const STROKE = "rgba(255,255,255,0.08)";
+const FONT = "var(--font-geist-sans), -apple-system, system-ui, sans-serif";
+
+function useIds() {
+  const raw = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  return {
+    glow: `glow-${raw}`,
+    grid: `grid-${raw}`,
+    shadow: `shadow-${raw}`,
+    fade: `fade-${raw}`,
+    hue: `hue-${raw}`,
+  };
+}
+
+function Canvas({
+  hue,
+  label,
+  children,
+}: {
+  hue: string;
+  label: string;
+  children: (ids: ReturnType<typeof useIds>) => ReactNode;
+}) {
+  const ids = useIds();
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={label}
+      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full"
+      style={{ fontFamily: FONT }}
+    >
+      <defs>
+        <radialGradient id={ids.glow} cx="50%" cy="100%" r="75%">
+          <stop offset="0%" stopColor={hue} stopOpacity="0.38" />
+          <stop offset="55%" stopColor={hue} stopOpacity="0.08" />
+          <stop offset="100%" stopColor={hue} stopOpacity="0" />
+        </radialGradient>
+        <pattern id={ids.grid} width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" stroke="rgba(255,255,255,0.035)" strokeWidth="1" />
+        </pattern>
+        <filter id={ids.shadow} x="-20%" y="-20%" width="140%" height="160%">
+          <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#000" floodOpacity="0.65" />
+        </filter>
+        <linearGradient id={ids.fade} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={hue} stopOpacity="0.55" />
+          <stop offset="100%" stopColor={hue} stopOpacity="0.05" />
+        </linearGradient>
+        <linearGradient id={ids.hue} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={hue} />
+          <stop offset="100%" stopColor={hue} stopOpacity="0.65" />
+        </linearGradient>
+      </defs>
+      <rect width={W} height={H} fill="#0b0b0d" />
+      <rect width={W} height={H} fill={`url(#${ids.grid})`} />
+      <rect width={W} height={H} fill={`url(#${ids.glow})`} />
+      {children(ids)}
+    </svg>
+  );
+}
+
+function Browser({
+  x,
+  y,
+  w,
+  h,
+  url,
+  shadow,
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  url: string;
+  shadow: string;
+  children?: ReactNode;
+}) {
+  return (
+    <g filter={`url(#${shadow})`}>
+      <rect x={x} y={y} width={w} height={h} rx="14" fill="#141416" stroke="rgba(255,255,255,0.12)" />
+      <rect x={x} y={y} width={w} height="30" rx="14" fill="#1a1a1d" />
+      <rect x={x} y={y + 16} width={w} height="14" fill="#1a1a1d" />
+      <line x1={x} y1={y + 30} x2={x + w} y2={y + 30} stroke={STROKE} />
+      {["#ff5f57", "#febc2e", "#28c840"].map((c, i) => (
+        <circle key={c} cx={x + 18 + i * 14} cy={y + 15} r="4" fill={c} opacity="0.85" />
+      ))}
+      <rect x={x + w / 2 - 80} y={y + 8} width="160" height="14" rx="7" fill="rgba(255,255,255,0.06)" />
+      <text x={x + w / 2} y={y + 18.5} textAnchor="middle" fontSize="8.5" fill={MUTED}>
+        {url}
+      </text>
+      {children}
+    </g>
+  );
+}
+
+function Phone({
+  x,
+  y,
+  w,
+  h,
+  shadow,
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  shadow: string;
+  children?: ReactNode;
+}) {
+  return (
+    <g filter={`url(#${shadow})`}>
+      <rect x={x} y={y} width={w} height={h} rx="34" fill="#1d1d20" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
+      <rect x={x + 6} y={y + 6} width={w - 12} height={h - 12} rx="29" fill="#0e0e10" />
+      <rect x={x + w / 2 - 26} y={y + 14} width="52" height="15" rx="7.5" fill="#000" />
+      {children}
+    </g>
+  );
+}
+
+function Pill({
+  x,
+  y,
+  text,
+  color,
+  w,
+}: {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+  w: number;
+}) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height="18" rx="9" fill={color} fillOpacity="0.16" />
+      <text x={x + w / 2} y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="600" fill={color}>
+        {text}
+      </text>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Sonatrach — tax calculation & fiscal analytics dashboard            */
+/* ------------------------------------------------------------------ */
+
+function SonatrachArt() {
+  const hue = "#ff9f43";
+  const bars = [70, 96, 82, 120, 104, 138, 126, 150, 142];
+  return (
+    <Canvas hue={hue} label="Illustration : tableau de bord de calcul fiscal et d'analyse">
+      {(ids) => (
+        <>
+          <Browser x={64} y={44} w={512} h={336} url="fiscalite.sonatrach" shadow={ids.shadow}>
+            {/* Sidebar */}
+            <rect x={64} y={74} width={118} height={306} fill="rgba(255,255,255,0.02)" />
+            <rect x={74} y={90} width={98} height={24} rx="7" fill={hue} />
+            <text x={88} y={106} fontSize="10" fontWeight="600" fill="#1a1205">
+              Calcul taxe
+            </text>
+            {["Redevance", "Taxe TRP", "Production", "Fiscalité", "Marché"].map((t, i) => (
+              <g key={t}>
+                <rect x={84} y={130 + i * 30} width="9" height="9" rx="2.5" fill="rgba(255,255,255,0.22)" />
+                <text x={100} y={138.5 + i * 30} fontSize="9.5" fill={MUTED}>
+                  {t}
+                </text>
+              </g>
+            ))}
+            {/* Header */}
+            <text x={200} y={104} fontSize="16" fontWeight="600" fill={INK}>
+              Analyse de la fiscalité
+            </text>
+            {/* KPI cards */}
+            {[
+              { l: "Redevance", v: "12,4 Md" },
+              { l: "Taxe TRP", v: "8,1 Md" },
+              { l: "Taux de change", v: "0,6" },
+            ].map((k, i) => (
+              <g key={k.l}>
+                <rect x={200 + i * 122} y={118} width="110" height="60" rx="10" fill={CARD} stroke={STROKE} />
+                <text x={212 + i * 122} y={138} fontSize="9" fill={MUTED}>
+                  {k.l}
+                </text>
+                <text x={212 + i * 122} y={163} fontSize="18" fontWeight="600" fill={INK}>
+                  {k.v}
+                </text>
+              </g>
+            ))}
+            {/* Chart */}
+            <rect x={200} y={190} width={354} height={174} rx="10" fill={CARD} stroke={STROKE} />
+            <text x={214} y={210} fontSize="10" fontWeight="600" fill={INK}>
+              Évolution fiscale
+            </text>
+            <Pill x={482} y={199} w={60} text="2024" color={hue} />
+            {[0, 1, 2].map((i) => (
+              <line key={i} x1={214} x2={540} y1={250 + i * 34} y2={250 + i * 34} stroke={STROKE} />
+            ))}
+            {bars.map((b, i) => (
+              <rect
+                key={i}
+                x={222 + i * 35}
+                y={352 - b * 0.82}
+                width="20"
+                height={b * 0.82}
+                rx="5"
+                fill={`url(#${ids.fade})`}
+              />
+            ))}
+            <path
+              d="M232 300 C 270 290, 290 268, 327 272 S 400 240, 432 236 S 505 206, 512 214"
+              fill="none"
+              stroke={INK}
+              strokeOpacity="0.85"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx={512} cy={214} r="4" fill={INK} />
+          </Browser>
+          {/* Floating report card */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={30} y={300} width={170} height={64} rx="14" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <circle cx={58} cy={332} r="14" fill={hue} fillOpacity="0.18" />
+            <path d="M51 332 l5 5 l9 -10" fill="none" stroke={hue} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <text x={80} y={328} fontSize="11" fontWeight="600" fill={INK}>
+              Bilan généré
+            </text>
+            <text x={80} y={344} fontSize="9" fill={MUTED}>
+              Rapport SSRS · PDF
+            </text>
+          </g>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  CASNOS — real-time monitoring of online services                    */
+/* ------------------------------------------------------------------ */
+
+function CasnosArt() {
+  const hue = "#30d158";
+  const rows = [
+    { n: "Affiliation en ligne", s: "Actif", c: hue },
+    { n: "Déclaration annuelle", s: "Actif", c: hue },
+    { n: "Paiement des cotisations", s: "Lent", c: "#ff9f0a" },
+    { n: "Attestation d'affiliation", s: "Actif", c: hue },
+    { n: "Espace adhérent", s: "Panne", c: "#ff453a" },
+  ];
+  const spark = (i: number) =>
+    i === 4
+      ? "M0 6 L10 5 L20 7 L30 6 L40 18 L50 18 L60 18"
+      : i === 2
+        ? "M0 10 L10 7 L20 12 L30 9 L40 13 L50 8 L60 11"
+        : "M0 9 L10 8 L20 9 L30 7 L40 8 L50 7 L60 8";
+  return (
+    <Canvas hue={hue} label="Illustration : supervision en temps réel des services en ligne">
+      {(ids) => (
+        <>
+          <Browser x={56} y={44} w={528} h={326} url="supervision.casnos" shadow={ids.shadow}>
+            <text x={80} y={102} fontSize="16" fontWeight="600" fill={INK}>
+              Services en ligne
+            </text>
+            <text x={80} y={118} fontSize="9.5" fill={MUTED}>
+              Disponibilité et performances
+            </text>
+            <rect x={474} y={90} width={88} height={22} rx="11" fill={hue} fillOpacity="0.14" />
+            <circle cx={489} cy={101} r="3.5" fill={hue}>
+              <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" />
+            </circle>
+            <text x={498} y={104.5} fontSize="9.5" fontWeight="600" fill={hue}>
+              Temps réel
+            </text>
+            {rows.map((r, i) => (
+              <g key={r.n}>
+                <rect x={80} y={132 + i * 44} width={480} height={36} rx="9" fill={CARD} stroke={STROKE} />
+                <circle cx={98} cy={150 + i * 44} r="4.5" fill={r.c} />
+                <text x={112} y={153.5 + i * 44} fontSize="10.5" fill={INK}>
+                  {r.n}
+                </text>
+                <path
+                  d={spark(i)}
+                  transform={`translate(372 ${140 + i * 44})`}
+                  fill="none"
+                  stroke={r.c}
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+                <Pill x={492} y={141 + i * 44} w={54} text={r.s} color={r.c} />
+              </g>
+            ))}
+          </Browser>
+          {/* Alert toast */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={366} y={334} width={236} height={62} rx="16" fill="#1f1f22" stroke="rgba(255,255,255,0.12)" />
+            <circle cx={396} cy={365} r="15" fill="#ff453a" fillOpacity="0.18" />
+            <path
+              d="M390 369 h12 l-1.5 -2 v-5 a4.5 4.5 0 0 0 -9 0 v5 z M394 371.5 a2 2 0 0 0 4 0"
+              fill="none"
+              stroke="#ff453a"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <text x={420} y={361} fontSize="11" fontWeight="600" fill={INK}>
+              Interruption détectée
+            </text>
+            <text x={420} y={377} fontSize="9" fill={MUTED}>
+              Alerte envoyée par e-mail
+            </text>
+          </g>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Retain — loyalty-card wallet + retailer dashboard                   */
+/* ------------------------------------------------------------------ */
+
+function RetainArt() {
+  const hue = "#bf5af2";
+  return (
+    <Canvas hue={hue} label="Illustration : portefeuille mobile de cartes de fidélité et tableau de bord commerçant">
+      {(ids) => (
+        <>
+          {/* Retailer dashboard */}
+          <Browser x={250} y={64} w={350} h={276} url="dashboard.retain" shadow={ids.shadow}>
+            <text x={350} y={118} fontSize="14" fontWeight="600" fill={INK}>
+              Campagnes
+            </text>
+            {[
+              { l: "Clients fidèles", v: "1 248" },
+              { l: "Visites / mois", v: "3 960" },
+            ].map((k, i) => (
+              <g key={k.l}>
+                <rect x={350 + i * 120} y={130} width="108" height="52" rx="10" fill={CARD} stroke={STROKE} />
+                <text x={362 + i * 120} y={148} fontSize="8.5" fill={MUTED}>
+                  {k.l}
+                </text>
+                <text x={362 + i * 120} y={170} fontSize="16" fontWeight="600" fill={INK}>
+                  {k.v}
+                </text>
+              </g>
+            ))}
+            <rect x={350} y={194} width={228} height={130} rx="10" fill={CARD} stroke={STROKE} />
+            <path d="M362 300 C 395 290, 410 262, 440 266 S 495 228, 520 232 S 556 206, 566 208 L566 312 L362 312 Z" fill={`url(#${ids.fade})`} />
+            <path d="M362 300 C 395 290, 410 262, 440 266 S 495 228, 520 232 S 556 206, 566 208" fill="none" stroke={hue} strokeWidth="2" />
+            <text x={362} y={214} fontSize="9.5" fontWeight="600" fill={INK}>
+              Fidélisation
+            </text>
+          </Browser>
+          {/* Phone wallet */}
+          <Phone x={86} y={32} w={196} h={372} shadow={ids.shadow}>
+            <text x={108} y={74} fontSize="17" fontWeight="700" fill={INK}>
+              Wallet
+            </text>
+            <text x={108} y={90} fontSize="9" fill={MUTED}>
+              Mes cartes de fidélité
+            </text>
+            {[
+              { y: 104, c: "#5e5ce6" },
+              { y: 128, c: "#ff375f" },
+            ].map((c) => (
+              <rect key={c.y} x={104} y={c.y} width={160} height={96} rx="14" fill={c.c} fillOpacity="0.85" />
+            ))}
+            <rect x={104} y={152} width={160} height={104} rx="14" fill={`url(#${ids.hue})`} />
+            <text x={118} y={174} fontSize="11" fontWeight="700" fill="#fff">
+              Carte fidélité
+            </text>
+            <text x={118} y={188} fontSize="8.5" fill="rgba(255,255,255,0.8)">
+              7 / 10 tampons
+            </text>
+            {Array.from({ length: 10 }).map((_, i) => (
+              <circle
+                key={i}
+                cx={124 + (i % 5) * 30}
+                cy={210 + Math.floor(i / 5) * 24}
+                r="8"
+                fill={i < 7 ? "#fff" : "none"}
+                fillOpacity={i < 7 ? 0.95 : 0}
+                stroke="#fff"
+                strokeOpacity="0.7"
+                strokeWidth="1.4"
+              />
+            ))}
+            {/* QR */}
+            <rect x={136} y={276} width={96} height={96} rx="12" fill="#fff" />
+            {Array.from({ length: 36 }).map((_, i) => {
+              const on = [0, 1, 2, 5, 6, 7, 9, 12, 14, 15, 17, 20, 21, 23, 26, 28, 29, 30, 31, 33, 35].includes(i);
+              return on ? (
+                <rect key={i} x={146 + (i % 6) * 13} y={286 + Math.floor(i / 6) * 13} width="11" height="11" rx="2" fill="#111" />
+              ) : null;
+            })}
+          </Phone>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  LoshMedia — B2B client-acquisition agency website                   */
+/* ------------------------------------------------------------------ */
+
+function LoshMediaArt() {
+  const hue = "#2997ff";
+  return (
+    <Canvas hue={hue} label="Illustration : site vitrine d'une agence d'acquisition de clients B2B">
+      {(ids) => (
+        <>
+          <Browser x={56} y={40} w={528} h={340} url="loshmedia.com" shadow={ids.shadow}>
+            {/* Site nav */}
+            <text x={78} y={98} fontSize="13" fontWeight="700" fill={INK}>
+              LoshMedia
+            </text>
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={330 + i * 52} y={90} width="38" height="7" rx="3.5" fill="rgba(255,255,255,0.18)" />
+            ))}
+            <rect x={494} y={84} width={70} height={20} rx="10" fill={INK} />
+            <text x={529} y={97.5} textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#111">
+              Contact
+            </text>
+            {/* Hero copy */}
+            <Pill x={78} y={128} w={112} text="Acquisition B2B" color={hue} />
+            <text x={78} y={176} fontSize="25" fontWeight="700" fill={INK} letterSpacing="-0.5">
+              Des clients,
+            </text>
+            <text x={78} y={206} fontSize="25" fontWeight="700" fill={INK} fillOpacity="0.45" letterSpacing="-0.5">
+              pas des promesses.
+            </text>
+            <rect x={78} y={222} width={220} height="7" rx="3.5" fill="rgba(255,255,255,0.14)" />
+            <rect x={78} y={236} width={170} height="7" rx="3.5" fill="rgba(255,255,255,0.14)" />
+            <rect x={78} y={258} width={124} height={30} rx="15" fill={hue} />
+            <text x={140} y={277} textAnchor="middle" fontSize="10" fontWeight="600" fill="#fff">
+              Réserver un appel
+            </text>
+            {/* Cursor */}
+            <path d="M190 280 l0 18 l5 -4.5 l3.5 7.5 l3 -1.4 l-3.4 -7.4 l6.6 -0.6 z" fill="#fff" stroke="#000" strokeWidth="1" />
+            {/* Growth chart */}
+            <rect x={366} y={128} width={196} height={164} rx="12" fill={CARD} stroke={STROKE} />
+            <text x={380} y={150} fontSize="10" fontWeight="600" fill={INK}>
+              Leads qualifiés
+            </text>
+            <path d="M532 146 l8 -8 m0 0 h-6 m6 0 v6" stroke={hue} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            {[38, 52, 46, 70, 84, 102, 122].map((b, i) => (
+              <rect key={i} x={382 + i * 25} y={278 - b} width="15" height={b} rx="4" fill={i === 6 ? hue : `url(#${ids.fade})`} />
+            ))}
+            {/* Feature row */}
+            {["Prospection", "Rendez-vous", "Résultats"].map((t, i) => (
+              <g key={t}>
+                <rect x={78 + i * 164} y={308} width={152} height={52} rx="10" fill={CARD} stroke={STROKE} />
+                <circle cx={98 + i * 164} cy={334} r="9" fill={hue} fillOpacity="0.2" />
+                <text x={114 + i * 164} y={337.5} fontSize="10" fill={INK}>
+                  {t}
+                </text>
+              </g>
+            ))}
+          </Browser>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  EvolveFlows — AI automation workflows for Shopify stores            */
+/* ------------------------------------------------------------------ */
+
+function EvolveFlowsArt() {
+  const hue = "#63e6be";
+  const outs = [
+    { y: 64, t: "E-mail client", s: "Envoyé" },
+    { y: 178, t: "Stock mis à jour", s: "Synchronisé" },
+    { y: 292, t: "Support 24/7", s: "Répondu" },
+  ];
+  return (
+    <Canvas hue={hue} label="Illustration : workflow d'automatisation IA pour boutiques Shopify">
+      {(ids) => (
+        <>
+          <style>{`
+            .ef-flow { stroke-dasharray: 6 8; animation: ef-dash 1.4s linear infinite; }
+            @keyframes ef-dash { to { stroke-dashoffset: -28; } }
+            @media (prefers-reduced-motion: reduce) { .ef-flow { animation: none; } }
+          `}</style>
+          {/* Connectors */}
+          <path className="ef-flow" d="M186 210 C 220 210, 222 210, 252 210" stroke={hue} strokeOpacity="0.8" strokeWidth="2" fill="none" />
+          {outs.map((o) => (
+            <path
+              key={o.y}
+              className="ef-flow"
+              d={`M388 210 C 420 210, 420 ${o.y + 32}, 452 ${o.y + 32}`}
+              stroke={hue}
+              strokeOpacity="0.8"
+              strokeWidth="2"
+              fill="none"
+            />
+          ))}
+          {/* Trigger node */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={36} y={170} width={150} height={80} rx="16" fill="#1a1a1d" stroke="rgba(255,255,255,0.12)" />
+            <rect x={52} y={188} width={30} height={30} rx="9" fill="#95bf47" fillOpacity="0.2" />
+            <path d="M60 200 h14 l-1.5 12 h-11 z M63 200 a4 4 0 0 1 8 0" fill="none" stroke="#95bf47" strokeWidth="1.8" strokeLinejoin="round" />
+            <text x={92} y={200} fontSize="10.5" fontWeight="600" fill={INK}>
+              Nouvelle
+            </text>
+            <text x={92} y={214} fontSize="10.5" fontWeight="600" fill={INK}>
+              commande
+            </text>
+            <text x={52} y={238} fontSize="8.5" fill={MUTED}>
+              Déclencheur Shopify
+            </text>
+          </g>
+          {/* AI node */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={252} y={150} width={136} height={120} rx="22" fill="#1a1a1d" stroke={hue} strokeOpacity="0.55" strokeWidth="1.5" />
+            <circle cx={320} cy={196} r="24" fill={hue} fillOpacity="0.16" />
+            <path
+              d="M320 180 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"
+              fill={hue}
+            />
+            <path d="M336 176 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" fill={hue} fillOpacity="0.7" />
+            <text x={320} y={240} textAnchor="middle" fontSize="12" fontWeight="600" fill={INK}>
+              Agent IA
+            </text>
+            <text x={320} y={255} textAnchor="middle" fontSize="8.5" fill={MUTED}>
+              OpenAI · Make.com
+            </text>
+          </g>
+          {/* Output nodes */}
+          {outs.map((o) => (
+            <g key={o.t} filter={`url(#${ids.shadow})`}>
+              <rect x={452} y={o.y} width={156} height={64} rx="14" fill="#1a1a1d" stroke="rgba(255,255,255,0.12)" />
+              <circle cx={474} cy={o.y + 32} r="10" fill={hue} fillOpacity="0.18" />
+              <path
+                d={`M469 ${o.y + 32} l3.5 3.5 l6 -7`}
+                fill="none"
+                stroke={hue}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text x={492} y={o.y + 29} fontSize="10.5" fontWeight="600" fill={INK}>
+                {o.t}
+              </text>
+              <text x={492} y={o.y + 44} fontSize="8.5" fill={MUTED}>
+                {o.s}
+              </text>
+            </g>
+          ))}
+          <Pill x={36} y={376} w={118} text="100 % automatisé" color={hue} />
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Split The Bill — split expenses between friends                     */
+/* ------------------------------------------------------------------ */
+
+function SplitBillArt() {
+  const hue = "#ffd60a";
+  const friends = [
+    { i: "S", n: "Sarah", t: "te doit 12 €", c: "#30d158", bg: "#5e5ce6" },
+    { i: "A", n: "Amine", t: "tu dois 8 €", c: "#ff453a", bg: "#ff9f0a" },
+    { i: "M", n: "Mehdi", t: "équilibré", c: MUTED, bg: "#64d2ff" },
+  ];
+  return (
+    <Canvas hue={hue} label="Illustration : application de partage d'addition entre amis">
+      {(ids) => (
+        <>
+          {/* Receipt */}
+          <g transform="rotate(5 470 220)" filter={`url(#${ids.shadow})`}>
+            <path
+              d="M380 80 h180 v270 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 z"
+              fill="#f5f5f0"
+            />
+            <text x={470} y={112} textAnchor="middle" fontSize="12" fontWeight="700" fill="#1c1c1e">
+              ADDITION
+            </text>
+            {[
+              ["Pizzas ×3", "36,00"],
+              ["Boissons", "14,00"],
+              ["Desserts", "10,00"],
+            ].map(([l, v], i) => (
+              <g key={l}>
+                <text x={398} y={148 + i * 24} fontSize="10" fill="#3a3a3c">
+                  {l}
+                </text>
+                <text x={542} y={148 + i * 24} textAnchor="end" fontSize="10" fill="#3a3a3c">
+                  {v}
+                </text>
+              </g>
+            ))}
+            <line x1={398} y1={214} x2={542} y2={214} stroke="#1c1c1e" strokeDasharray="3 3" strokeOpacity="0.5" />
+            <text x={398} y={238} fontSize="11" fontWeight="700" fill="#1c1c1e">
+              Total
+            </text>
+            <text x={542} y={238} textAnchor="end" fontSize="11" fontWeight="700" fill="#1c1c1e">
+              60,00 €
+            </text>
+            <text x={470} y={292} textAnchor="middle" fontSize="30" fontWeight="700" fill="#1c1c1e" letterSpacing="-1">
+              ÷ 3
+            </text>
+            <text x={470} y={314} textAnchor="middle" fontSize="9.5" fill="#6e6e73">
+              20,00 € chacun
+            </text>
+          </g>
+          {/* Phone */}
+          <Phone x={110} y={26} w={200} h={378} shadow={ids.shadow}>
+            <text x={132} y={70} fontSize="15" fontWeight="700" fill={INK}>
+              Split The Bill
+            </text>
+            <text x={132} y={86} fontSize="9" fill={MUTED}>
+              Mes amis
+            </text>
+            {friends.map((f, i) => (
+              <g key={f.n}>
+                <rect x={124} y={100 + i * 54} width={172} height={46} rx="12" fill={CARD} />
+                <circle cx={146} cy={123 + i * 54} r="13" fill={f.bg} />
+                <text x={146} y={127.5 + i * 54} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">
+                  {f.i}
+                </text>
+                <text x={166} y={119 + i * 54} fontSize="10.5" fontWeight="600" fill={INK}>
+                  {f.n}
+                </text>
+                <text x={166} y={133 + i * 54} fontSize="9" fill={f.c}>
+                  {f.t}
+                </text>
+              </g>
+            ))}
+            {/* Split form */}
+            <rect x={124} y={268} width={172} height={118} rx="14" fill={CARD} />
+            <text x={138} y={290} fontSize="9.5" fontWeight="600" fill={INK}>
+              Partager avec Sarah
+            </text>
+            <text x={138} y={308} fontSize="8.5" fill={MUTED}>
+              Valeur de l&apos;addition
+            </text>
+            <rect x={138} y={314} width={144} height={22} rx="7" fill="rgba(255,255,255,0.06)" />
+            <text x={146} y={329} fontSize="10" fill={INK}>
+              60 €
+            </text>
+            <rect x={138} y={346} width={144} height={28} rx="14" fill={hue} />
+            <text x={210} y={364} textAnchor="middle" fontSize="10" fontWeight="700" fill="#1c1c1e">
+              Partager l&apos;addition
+            </text>
+          </Phone>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+const ART: Record<ArtKey, () => React.JSX.Element> = {
+  sonatrach: SonatrachArt,
+  casnos: CasnosArt,
+  retain: RetainArt,
+  loshmedia: LoshMediaArt,
+  evolveflows: EvolveFlowsArt,
+  splitbill: SplitBillArt,
+};
+
+export function ProjectArt({ art }: { art: ArtKey }) {
+  const Comp = ART[art];
+  return <Comp />;
+}

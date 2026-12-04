@@ -6,9 +6,11 @@ import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, Phone } from "lucid
 import { navLinks, profile } from "../data/portfolio";
 import { Reveal } from "./motion";
 import { GitHubIcon, LinkedInIcon } from "./icons";
+import { useLocale } from "./i18n";
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
+  const { t } = useLocale();
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -22,7 +24,7 @@ function CopyEmail() {
     <button
       type="button"
       onClick={copy}
-      aria-label={copied ? "Adresse copiée" : "Copier l'adresse e-mail"}
+      aria-label={copied ? t.contact.copied : t.contact.copy}
       className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-muted transition-colors hover:bg-white/[0.06] hover:text-fg"
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -46,11 +48,12 @@ const socials = [
 ];
 
 export function Contact() {
+  const { t } = useLocale();
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden px-5 py-28 md:px-8 md:py-40"
+      className="relative overflow-hidden px-5 py-20 md:px-8 md:py-40"
     >
       <div
         aria-hidden="true"
@@ -59,23 +62,20 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
-          <p className="mb-4 text-sm font-medium tracking-wide text-accent">Me Contacter</p>
+          <p className="mb-4 text-sm font-medium tracking-wide text-accent">{t.contact.eyebrow}</p>
           <h2
             id="contact-title"
             className="text-titanium text-5xl leading-[1] font-semibold tracking-[-0.045em] sm:text-6xl md:text-8xl"
           >
-            Parlons de votre projet.
+            {t.contact.title}
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-lg font-light text-muted md:text-xl">
-            {profile.availability}
+            {t.contact.lede}
           </p>
         </Reveal>
 
         {/* Email */}
         <Reveal delay={0.1} className="mt-14">
-          <p className="mb-4 text-xs font-medium tracking-[0.18em] text-subtle uppercase">
-            Écrivez-moi directement
-          </p>
           <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-card p-2 pl-6">
             <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
             <a
@@ -95,14 +95,14 @@ export function Contact() {
             className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-white transition-all duration-300 hover:bg-[#0077ed] hover:shadow-[0_8px_30px_rgba(41,151,255,0.35)] active:scale-[0.98]"
           >
             <Phone className="h-4 w-4" />
-            Appelez moi ! <span className="font-normal text-white/75">{profile.phoneDisplay}</span>
+            {t.contact.call} <span className="font-normal text-white/75">{profile.phoneDisplay}</span>
           </a>
           <a
             href={profile.cv.href}
             download={profile.cv.fileName}
             className="inline-flex items-center gap-2 rounded-full border border-line-strong px-7 py-3.5 text-[15px] font-medium text-fg transition-all duration-300 hover:border-white/30 hover:bg-white/[0.04] active:scale-[0.98]"
           >
-            Télécharger mon CV
+            {t.contact.cv}
             <Download className="h-4 w-4" />
           </a>
         </Reveal>
@@ -110,7 +110,7 @@ export function Contact() {
         {/* Socials */}
         <Reveal delay={0.24} className="mt-16">
           <p className="mb-5 text-xs font-medium tracking-[0.18em] text-subtle uppercase">
-            Me suivre sur les réseaux
+            {t.contact.elsewhere}
           </p>
           <ul className="flex flex-wrap justify-center gap-3">
             {socials.map(({ href, label, Icon }) => (
@@ -144,16 +144,17 @@ export function Contact() {
 }
 
 export function Footer() {
+  const { t } = useLocale();
   return (
-    <footer className="border-t border-line px-5 py-10 md:px-8">
+    <footer className="border-t border-line px-5 pt-10 pb-32 md:px-8 md:pb-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
-        <p className="text-[13px] text-subtle">© 2026 Bouhaic Mehdi — Fait avec passion</p>
-        <nav aria-label="Pied de page">
+        <p className="text-[13px] text-subtle">© 2026 {profile.name}</p>
+        <nav aria-label={t.footer.label} className="hidden md:block">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-[13px] text-subtle transition-colors hover:text-fg">
-                  {l.label}
+                  {t.nav[l.key]}
                 </a>
               </li>
             ))}
@@ -163,7 +164,7 @@ export function Footer() {
           href="#top"
           className="inline-flex items-center gap-1.5 text-[13px] text-subtle transition-colors hover:text-fg"
         >
-          Haut de page
+          {t.footer.top}
           <ArrowUp className="h-3.5 w-3.5" />
         </a>
       </div>

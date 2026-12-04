@@ -3,6 +3,7 @@
 import { Monitor, Server, Workflow } from "lucide-react";
 import { projects, skillsData, type SkillGroup } from "../data/portfolio";
 import { Reveal, SectionHeader } from "./motion";
+import { useLocale } from "./i18n";
 
 const icons: Record<SkillGroup["key"], typeof Monitor> = {
   frontend: Monitor,
@@ -37,22 +38,18 @@ function Marquee() {
 }
 
 export default function Skills() {
+  const { t, locale } = useLocale();
   return (
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="relative overflow-hidden bg-surface px-5 py-28 md:px-8 md:py-40"
+      className="relative overflow-hidden bg-surface px-5 py-20 md:px-8 md:py-40"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           id="skills-title"
-          eyebrow="Compétences Techniques"
-          title={
-            <>
-              Une boîte à outils complète,{" "}
-              <span className="text-subtle">du pixel à la donnée.</span>
-            </>
-          }
+          eyebrow={t.skills.eyebrow}
+          title={t.skills.title}
         />
 
         <div className="grid gap-4 md:grid-cols-3">
@@ -73,9 +70,9 @@ export default function Skills() {
                   <Icon className="h-5 w-5 text-fg" strokeWidth={1.5} />
                 </div>
                 <h3 className="mt-8 text-2xl font-semibold tracking-tight text-fg">
-                  {skill.title}
+                  {skill.title[locale]}
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{skill.description}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted">{skill.description[locale]}</p>
                 <ul className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
                   {skill.tags.map((tag) => (
                     <li

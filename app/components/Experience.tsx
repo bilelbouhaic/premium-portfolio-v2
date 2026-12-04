@@ -5,8 +5,10 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { experienceData } from "../data/portfolio";
 import { Reveal, SectionHeader } from "./motion";
+import { useLocale } from "./i18n";
 
 export default function Experience() {
+  const { t, locale } = useLocale();
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
     target: listRef,
@@ -18,18 +20,13 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="relative px-5 py-28 md:px-8 md:py-40"
+      className="relative px-5 py-20 md:px-8 md:py-40"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           id="experience-title"
-          eyebrow="Expérience Professionnelle"
-          title={
-            <>
-              Un parcours international,{" "}
-              <span className="text-subtle">de la data au produit.</span>
-            </>
-          }
+          eyebrow={t.experience.eyebrow}
+          title={t.experience.title}
         />
 
         <ol ref={listRef} className="relative">
@@ -47,16 +44,16 @@ export default function Experience() {
           {experienceData.map((item, i) => (
             <Reveal
               as="li"
-              key={`${item.company}-${item.date}`}
+              key={item.company}
               delay={0.04 * i}
               className="relative grid gap-3 pb-14 pl-10 last:pb-0 md:grid-cols-[220px_1fr] md:gap-0 md:pl-0"
             >
               {/* Date column */}
               <div className="md:pt-1 md:pr-12 md:text-right">
-                <p className="font-mono text-[13px] text-muted">{item.date}</p>
+                <p className="font-mono text-[13px] text-muted">{item.date[locale]}</p>
                 <p className="mt-1 inline-flex items-center gap-1 text-[13px] text-subtle md:justify-end">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  {item.location}
+                  {item.location[locale]}
                 </p>
               </div>
 
@@ -85,18 +82,18 @@ export default function Experience() {
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="text-xl font-semibold tracking-tight text-fg md:text-2xl">
-                    {item.role}
+                    {item.role[locale]}
                   </h3>
                   {item.isCurrent && (
                     <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
-                      Poste actuel
+                      {t.experience.current}
                     </span>
                   )}
                 </div>
                 <p className="mt-1 text-[15px] font-medium text-muted">{item.company}</p>
 
                 <ul className="mt-6 space-y-3">
-                  {item.details.map((d) => (
+                  {item.details[locale].map((d) => (
                     <li key={d} className="flex gap-3 text-[15px] leading-relaxed text-muted">
                       <span
                         aria-hidden="true"

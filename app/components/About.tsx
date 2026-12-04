@@ -1,139 +1,93 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
-import { Database, GraduationCap, Monitor, Server } from "lucide-react";
-import { experienceData, profile, projects } from "../data/portfolio";
-import { Reveal, SectionHeader } from "./motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { Briefcase, GraduationCap, MapPin } from "lucide-react";
+import { experienceData } from "../data/portfolio";
+import { useLocale } from "./i18n";
+import { Reveal } from "./motion";
 
-function CountUp({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const reduce = useReducedMotion();
-  // Write straight to the DOM node: no re-render per animation frame.
-  useEffect(() => {
-    const node = ref.current;
-    if (!inView || !node) return;
-    if (reduce) {
-      node.textContent = String(to);
-      return;
-    }
-    const controls = animate(0, to, {
-      duration: 1.6,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => {
-        node.textContent = String(Math.round(v));
-      },
-    });
-    return () => controls.stop();
-  }, [inView, to, reduce]);
-
+/** One word whose brightness follows scroll progress. */
+function Word({
+  children,
+  progress,
+  range,
+}: {
+  children: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
   return (
-    <span ref={ref} className="tabular-nums">
-      0
-    </span>
+    <motion.span style={{ opacity }} className="inline-block whitespace-pre motion-reduce:!opacity-100">
+      {children}
+    </motion.span>
   );
 }
 
-const countries = ["France", "Hongrie", "Algérie"];
-
-const stats = [
-  { value: experienceData.length, label: "Expériences professionnelles" },
-  { value: projects.length, label: "Projets présentés" },
-  { value: countries.length, label: `Pays — ${countries.join(" · ")}` },
-];
-
-// The three disciplines named in the bio — "Full Stack (Web, Backend & Data)" —
-// each illustrated with work drawn from the experience section.
-const pillars = [
-  {
-    Icon: Monitor,
-    title: "Web",
-    text: "Interfaces dynamiques et responsives avec Next.js, React et Angular.",
-  },
-  {
-    Icon: Server,
-    title: "Backend",
-    text: "API RESTful, logique métier ASP.NET et évolutions de microservices.",
-  },
-  {
-    Icon: Database,
-    title: "Data",
-    text: "Pipelines ETL, optimisation SQL, Data Warehouses et tableaux de bord BI.",
-  },
-];
+const factIcons = [MapPin, GraduationCap, Briefcase];
+const companies = experienceData.map((e) => e.company);
 
 export default function About() {
+  const { t, locale } = useLocale();
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
+  const words = t.about.statement.split(" ");
+
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="relative px-5 py-28 md:px-8 md:py-40"
-    >
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          id="about-title"
-          eyebrow="À propos"
-          title={
-            <>
-              Concevoir et faire évoluer des systèmes{" "}
-              <span className="text-subtle">performants et scalables.</span>
-            </>
-          }
-          lede={profile.bio}
-        />
+    <section id="about" aria-labelledby="about-title" className="relative px-5 py-24 md:px-8 md:py-44">
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <h2 id="about-title" className="mb-8 text-sm font-medium tracking-wide text-accent">
+            {t.about.eyebrow}
+          </h2>
+        </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-6">
-          {/* Education / current role */}
-          <Reveal className="group relative overflow-hidden rounded-[1.75rem] border border-line bg-card p-8 md:col-span-3 md:p-10">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl transition-opacity duration-700 group-hover:opacity-80"
-            />
-            <GraduationCap className="h-7 w-7 text-accent" strokeWidth={1.5} />
-            <p className="mt-8 text-sm text-subtle">Formation</p>
-            <p className="mt-2 text-2xl leading-snug font-medium tracking-tight text-fg md:text-[1.75rem]">
-              {profile.education}
-            </p>
-            <div className="mt-8 border-t border-line pt-6">
-              <p className="text-sm text-subtle">Poste actuel</p>
-              <p className="mt-1.5 text-lg text-fg">{profile.currentPosition}</p>
-            </div>
-          </Reveal>
+        <p
+          ref={ref}
+          lang={locale}
+          className="text-[1.75rem] leading-[1.22] font-semibold tracking-[-0.03em] text-fg sm:text-4xl md:text-5xl md:leading-[1.15] lg:text-[3.5rem]"
+        >
+          {words.map((w, i) => {
+            const start = i / words.length;
+            return (
+              <Word key={i} progress={scrollYProgress} range={[start, start + 1 / words.length]}>
+                {i < words.length - 1 ? `${w} ` : w}
+              </Word>
+            );
+          })}
+        </p>
 
-          {/* Stats */}
-          <div className="grid gap-4 sm:grid-cols-3 md:col-span-3 md:grid-cols-1">
-            {stats.map((s, i) => (
-              <Reveal
-                key={s.label}
-                delay={0.08 * (i + 1)}
-                className="flex items-center gap-6 rounded-[1.75rem] border border-line bg-card px-8 py-6"
+        <Reveal delay={0.1} className="mt-12 md:mt-16">
+          <ul className="flex flex-wrap gap-2.5">
+            {t.about.facts.map((f, i) => {
+              const Icon = factIcons[i];
+              return (
+                <li
+                  key={f}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-[14px] text-muted"
+                >
+                  <Icon className="h-4 w-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                  {f}
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.15} className="mt-20 border-t border-line pt-10 md:mt-28">
+          <h3 className="mb-8 text-xs font-medium tracking-[0.18em] text-subtle uppercase">{t.about.worked}</h3>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
+            {companies.map((c) => (
+              <li
+                key={c}
+                className="text-xl font-semibold tracking-[-0.02em] text-subtle transition-colors duration-500 hover:text-fg md:text-2xl"
               >
-                <span className="text-titanium text-5xl font-semibold tracking-[-0.04em] md:text-6xl">
-                  <CountUp to={s.value} />
-                </span>
-                <span className="text-[15px] leading-snug text-muted">{s.label}</span>
-              </Reveal>
+                {c}
+              </li>
             ))}
-          </div>
-
-          {/* Pillars */}
-          {pillars.map(({ Icon, title, text }, i) => (
-            <Reveal
-              key={title}
-              delay={0.08 * i}
-              className="rounded-[1.75rem] border border-line bg-card p-8 transition-colors duration-500 hover:border-line-strong md:col-span-2"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft">
-                <Icon className="h-5 w-5 text-accent" strokeWidth={1.75} />
-              </div>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight text-fg">
-                {title}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
-            </Reveal>
-          ))}
-        </div>
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

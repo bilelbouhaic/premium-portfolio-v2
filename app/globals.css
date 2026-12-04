@@ -53,6 +53,12 @@
     scroll-padding-top: 4.5rem;
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   body {
@@ -108,8 +114,9 @@
 
 @utility glass {
   background: rgb(22 22 24 / 0.72);
+  /* Unprefixed only: the build adds -webkit- for Safari. Declaring both makes
+     the optimizer keep just the prefixed one, which Chrome ignores. */
   backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 /* Subtle metallic "titanium" text treatment for headlines */
