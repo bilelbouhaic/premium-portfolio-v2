@@ -1,21 +1,36 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Premium Portfolio",
-  description: "A premium, minimalistic portfolio built with Next.js",
-  viewport: "width=device-width, initial-scale=1",
+  title: "Bouhaic Mehdi — Développeur Full Stack | Ubisoft",
+  description:
+    "Portfolio de Bouhaic Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
+  openGraph: {
+    title: "Bouhaic Mehdi — Développeur Full Stack",
+    description:
+      "Portfolio de Bouhaic Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
+    type: "website",
+    locale: "fr_FR",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -25,11 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <head>
-        <meta name="theme-color" content="#09090b" />
-      </head>
-      <body className="bg-zinc-950 text-zinc-100 antialiased">{children}</body>
+    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="bg-ink text-fg antialiased">{children}</body>
     </html>
   );
 }
