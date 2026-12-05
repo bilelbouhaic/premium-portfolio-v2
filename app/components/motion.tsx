@@ -67,9 +67,9 @@ export function SectionHeader({
   return (
     <Reveal
       as="header"
-      className={`mb-14 md:mb-20 ${align === "center" ? "mx-auto text-center" : ""} max-w-3xl`}
+      className={`mb-8 md:mb-14 ${align === "center" ? "mx-auto text-center" : ""} max-w-3xl`}
     >
-      <p className="mb-4 text-sm font-medium tracking-wide text-accent">
+      <p className="mb-3 text-sm font-medium tracking-wide text-accent">
         {eyebrow}
       </p>
       <h2

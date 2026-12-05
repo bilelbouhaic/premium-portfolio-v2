@@ -20,7 +20,7 @@ function Marquee() {
   const row = [...allTech, ...allTech];
   return (
     <div
-      className="group relative mt-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
+      className="group relative mt-10 overflow-hidden md:mt-14 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
       aria-hidden="true"
     >
       <div className="flex w-max animate-marquee gap-3 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
@@ -43,7 +43,7 @@ export default function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="relative overflow-hidden bg-surface px-5 py-20 md:px-8 md:py-40"
+      className="relative overflow-hidden bg-surface px-5 py-14 md:px-8 md:py-20"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
@@ -52,7 +52,7 @@ export default function Skills() {
           title={t.skills.title}
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
           {skillsData.map((skill, i) => {
             const Icon = icons[skill.key];
             return (
@@ -60,24 +60,26 @@ export default function Skills() {
                 key={skill.key}
                 delay={i * 0.1}
                 as="article"
-                className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-card p-8 transition-[border-color,transform] duration-700 ease-[var(--ease-apple)] hover:-translate-y-1 hover:border-line-strong md:p-9"
+                className="group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-card p-5 transition-[border-color,transform] duration-700 ease-[var(--ease-apple)] hover:-translate-y-1 hover:border-line-strong md:p-6"
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                 />
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-elevated">
-                  <Icon className="h-5 w-5 text-fg" strokeWidth={1.5} />
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated">
+                    <Icon className="h-4 w-4 text-fg" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="text-lg font-semibold tracking-tight text-fg md:text-xl">
+                    {skill.title[locale]}
+                  </h3>
                 </div>
-                <h3 className="mt-8 text-2xl font-semibold tracking-tight text-fg">
-                  {skill.title[locale]}
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{skill.description[locale]}</p>
-                <ul className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
+                <p className="mt-3 text-[14px] leading-relaxed text-muted">{skill.description[locale]}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
                   {skill.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-line-strong px-3 py-1 text-[13px] text-fg/85 transition-colors duration-300 hover:border-white/30 hover:text-fg"
+                      className="rounded-full border border-line-strong px-2.5 py-0.5 text-[12px] text-fg/85 transition-colors duration-300 hover:border-white/30 hover:text-fg"
                     >
                       {tag}
                     </li>

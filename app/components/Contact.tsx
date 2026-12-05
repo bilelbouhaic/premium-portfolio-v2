@@ -53,7 +53,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden px-5 py-20 md:px-8 md:py-40"
+      className="relative overflow-hidden px-5 py-14 md:px-8 md:py-20"
     >
       <div
         aria-hidden="true"
@@ -75,7 +75,7 @@ export function Contact() {
         </Reveal>
 
         {/* Email */}
-        <Reveal delay={0.1} className="mt-14">
+        <Reveal delay={0.1} className="mt-10">
           <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-card p-2 pl-6">
             <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
             <a
@@ -108,7 +108,7 @@ export function Contact() {
         </Reveal>
 
         {/* Socials */}
-        <Reveal delay={0.24} className="mt-16">
+        <Reveal delay={0.24} className="mt-12">
           <p className="mb-5 text-xs font-medium tracking-[0.18em] text-subtle uppercase">
             {t.contact.elsewhere}
           </p>
