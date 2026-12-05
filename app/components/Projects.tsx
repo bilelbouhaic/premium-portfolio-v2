@@ -382,7 +382,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative py-20 md:py-40">
+    <section id="projects" aria-labelledby="projects-title" className="relative py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeader
           id="projects-title"

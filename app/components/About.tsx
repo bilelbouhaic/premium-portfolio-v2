@@ -35,10 +35,10 @@ export default function About() {
   const words = t.about.statement.split(" ");
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative px-5 py-24 md:px-8 md:py-44">
+    <section id="about" aria-labelledby="about-title" className="relative px-5 py-14 md:px-8 md:py-20">
       <div className="mx-auto max-w-5xl">
         <Reveal>
-          <h2 id="about-title" className="mb-8 text-sm font-medium tracking-wide text-accent">
+          <h2 id="about-title" className="mb-5 text-sm font-medium tracking-wide text-accent">
             {t.about.eyebrow}
           </h2>
         </Reveal>
@@ -58,7 +58,7 @@ export default function About() {
           })}
         </p>
 
-        <Reveal delay={0.1} className="mt-12 md:mt-16">
+        <Reveal delay={0.1} className="mt-8 md:mt-12">
           <ul className="flex flex-wrap gap-2.5">
             {t.about.facts.map((f, i) => {
               const Icon = factIcons[i];
@@ -75,9 +75,9 @@ export default function About() {
           </ul>
         </Reveal>
 
-        <Reveal delay={0.15} className="mt-20 border-t border-line pt-10 md:mt-28">
-          <h3 className="mb-8 text-xs font-medium tracking-[0.18em] text-subtle uppercase">{t.about.worked}</h3>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
+        <Reveal delay={0.15} className="mt-12 border-t border-line pt-8 md:mt-16 md:pt-10">
+          <h3 className="mb-5 text-xs font-medium tracking-[0.18em] text-subtle uppercase">{t.about.worked}</h3>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 md:grid-cols-5">
             {companies.map((c) => (
               <li
                 key={c}

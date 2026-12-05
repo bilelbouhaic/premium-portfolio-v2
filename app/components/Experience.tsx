@@ -20,7 +20,7 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="relative px-5 py-20 md:px-8 md:py-40"
+      className="relative px-5 py-14 md:px-8 md:py-20"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
@@ -46,7 +46,7 @@ export default function Experience() {
               as="li"
               key={item.company}
               delay={0.04 * i}
-              className="relative grid gap-3 pb-14 pl-10 last:pb-0 md:grid-cols-[220px_1fr] md:gap-0 md:pl-0"
+              className="relative grid gap-3 pb-8 pl-10 md:pb-10 last:pb-0 md:grid-cols-[220px_1fr] md:gap-0 md:pl-0"
             >
               {/* Date column */}
               <div className="md:pt-1 md:pr-12 md:text-right">

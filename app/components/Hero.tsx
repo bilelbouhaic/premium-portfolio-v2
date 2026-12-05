@@ -60,7 +60,7 @@ export default function Hero() {
       ref={ref}
       id="top"
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-5 pt-20 pb-28 md:px-8 md:pt-32 md:pb-20"
+      className="relative flex items-center overflow-hidden px-5 pt-20 pb-6 md:px-8 md:pt-28 md:pb-12 lg:min-h-[88svh] lg:pb-16"
     >
       {/* Ambient light */}
       <div
@@ -79,14 +79,6 @@ export default function Hero() {
           animate="visible"
           variants={stagger(0.08, 0.1)}
         >
-          {/* Status */}
-          <motion.div variants={fadeUp} className="mb-7 lg:mb-8">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] py-1.5 pr-4 pl-3 text-[13px] leading-snug text-muted backdrop-blur-sm">
-              <LiveDot />
-              {t.hero.badge}
-            </div>
-          </motion.div>
-
           <h1 className="text-[clamp(3.4rem,15vw,6.75rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
             <span className="block overflow-hidden pb-[0.08em]">
               <motion.span
@@ -191,7 +183,7 @@ export default function Hero() {
         {/* Portrait — above the copy on phones, right column on desktop */}
         <motion.div
           style={isDesktop ? { y: portraitY, scale: portraitScale } : undefined}
-          className="order-first mx-auto mb-12 w-full max-w-[260px] sm:max-w-[320px] lg:order-none lg:mb-0 lg:max-w-[400px]"
+          className="order-first mx-auto mb-8 w-full max-w-[280px] sm:max-w-[320px] lg:order-none lg:mb-0 lg:max-w-[400px]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 30 }}
@@ -210,7 +202,7 @@ export default function Hero() {
                 fill
                 placeholder="blur"
                 priority
-                sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 400px"
+                sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 400px"
                 className="object-cover object-[50%_42%]"
               />
               <div
@@ -218,6 +210,24 @@ export default function Hero() {
                 className="absolute inset-0 rounded-[2.5rem] ring-1 ring-white/10 ring-inset"
               />
             </div>
+
+            {/* Current position — a glass caption docked on the portrait */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
+              className="glass absolute inset-x-3 bottom-3 flex items-center gap-2.5 rounded-[1.75rem] border border-white/10 py-2.5 pr-3 pl-3.5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)] lg:inset-x-4 lg:bottom-4 lg:py-3"
+            >
+              <LiveDot />
+              <div className="min-w-0 leading-tight">
+                <p className="text-[13px] font-medium tracking-[-0.01em] text-fg lg:text-[14px]">
+                  {t.hero.status}
+                </p>
+                <p className="mt-0.5 text-[12px] text-muted lg:text-[13px]">
+                  {t.hero.statusRole}
+                </p>
+              </div>
+            </motion.div>
           </motion.div>
         </motion.div>
       </motion.div>

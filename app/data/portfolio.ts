@@ -76,7 +76,8 @@ export const ui = {
       mobileLabel: "Navigation mobile",
     },
     hero: {
-      badge: "Développeur CRM & Full Stack chez Ubisoft",
+      status: "En poste chez Ubisoft",
+      statusRole: "Développeur CRM & Full Stack",
       role: "Développeur Full Stack",
       pitch: "Je conçois des applications web rapides, fiables et faites pour durer.",
       education: "Mastère Expert Full Stack · Ynov Paris",
@@ -148,7 +149,8 @@ export const ui = {
       mobileLabel: "Mobile navigation",
     },
     hero: {
-      badge: "CRM & Full Stack Developer at Ubisoft",
+      status: "Currently at Ubisoft",
+      statusRole: "CRM & Full Stack Developer",
       role: "Full Stack Developer",
       pitch: "I build fast, reliable web applications made to last.",
       education: "Master's in Full Stack Development · Ynov Paris",
