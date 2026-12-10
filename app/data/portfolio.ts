@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import type { ArtKey } from "../components/project-art";
 
 // --- Screenshots (shown in the project detail view) ---
-import TSplit from "../assets/Thumbnails/Thumbnail Split the Bill.png";
 import TRetain from "../assets/Thumbnails/Thumbnail Retain.png";
 
 import casnos1 from "../assets/casnos/casnos1.png";
@@ -385,6 +384,46 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "douzepile",
+    name: "12'Pile",
+    tagline: { fr: "Réservation beauté & bien-être en Algérie", en: "Beauty & wellness booking in Algeria" },
+    description: {
+      fr: "Place de marché pour réserver coiffeurs, barbiers, spas et instituts partout en Algérie, avec un espace pro (vitrine, agenda en ligne, rappels automatiques, fichier clients), en français et en arabe.",
+      en: "Marketplace to book hairdressers, barbers, spas and beauty salons across Algeria, with a pro space (showcase page, online calendar, automatic reminders, customer records), in French and Arabic.",
+    },
+    art: "douzepile",
+    images: [],
+    category: "saas",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "i18n FR / AR", "PWA", "Android"],
+    link: "https://12pile.com/fr",
+  },
+  {
+    id: "haddar",
+    name: "Boucherie Haddar",
+    tagline: { fr: "Boucherie halal & rôtisserie à Paris 18", en: "Halal butcher & rotisserie in Paris" },
+    description: {
+      fr: "Site vitrine bilingue français / arabe (avec mise en page RTL) pour une boucherie artisanale : spécialités, galerie, avis Google, horaires en direct et itinéraire.",
+      en: "Bilingual French / Arabic website (with RTL layout) for an artisan butcher: specialties, gallery, Google reviews, live opening hours and directions.",
+    },
+    art: "haddar",
+    images: [],
+    category: "website",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "i18n FR / AR", "Google Maps"],
+    link: "https://boucherie-haddar.vercel.app/fr",
+  },  {
+    id: "gigafitness",
+    name: "Giga Fitness",
+    tagline: { fr: "Club de fitness à Alger", en: "Fitness club in Algiers" },
+    description: {
+      fr: "Site multipage d'une salle de sport : 27 activités, plannings filtrables par public, tarifs, bilan InBody et réservation de séance d'essai via WhatsApp.",
+      en: "Multi-page website for a gym: 27 activities, class schedules filterable by audience, pricing, InBody check-ups and trial-session booking via WhatsApp.",
+    },
+    art: "gigafitness",
+    images: [],
+    category: "website",
+    technologies: ["HTML", "Tailwind CSS", "JavaScript", "Vercel"],
+    link: "https://gigafitnessdz.vercel.app/",
+  },  {
     id: "sonatrach",
     name: "Sonatrach",
     tagline: { fr: "Calcul fiscal et aide à la décision", en: "Tax calculation & decision support" },
@@ -462,34 +501,8 @@ export const projects: Project[] = [
     technologies: ["React Router", "Material UI", "Tailwind", "Framer Motion", "HTML", "CSS", "TypeScript"],
     link: "https://loshmedia-flax.vercel.app/",
   },
-  {
-    id: "haddar",
-    name: "Boucherie Haddar",
-    tagline: { fr: "Boucherie halal & rôtisserie à Paris 18", en: "Halal butcher & rotisserie in Paris" },
-    description: {
-      fr: "Site vitrine bilingue français / arabe (avec mise en page RTL) pour une boucherie artisanale : spécialités, galerie, avis Google, horaires en direct et itinéraire.",
-      en: "Bilingual French / Arabic website (with RTL layout) for an artisan butcher: specialties, gallery, Google reviews, live opening hours and directions.",
-    },
-    art: "haddar",
-    images: [],
-    category: "website",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "i18n FR / AR", "Google Maps"],
-    link: "https://boucherie-haddar.vercel.app/fr",
-  },
-  {
-    id: "gigafitness",
-    name: "Giga Fitness",
-    tagline: { fr: "Club de fitness à Alger", en: "Fitness club in Algiers" },
-    description: {
-      fr: "Site multipage d'une salle de sport : 27 activités, plannings filtrables par public, tarifs, bilan InBody et réservation de séance d'essai via WhatsApp.",
-      en: "Multi-page website for a gym: 27 activities, class schedules filterable by audience, pricing, InBody check-ups and trial-session booking via WhatsApp.",
-    },
-    art: "gigafitness",
-    images: [],
-    category: "website",
-    technologies: ["HTML", "Tailwind CSS", "JavaScript", "Vercel"],
-    link: "https://gigafitnessdz.vercel.app/",
-  },
+
+
   {
     id: "evolveflows",
     name: "EvolveFlows",
@@ -504,19 +517,7 @@ export const projects: Project[] = [
     technologies: ["React", "Vite", "Framer Motion"],
     link: "https://www.evolveflows.com/",
   },
-  {
-    id: "splitbill",
-    name: "Split The Bill",
-    tagline: { fr: "Partage de dépenses entre amis", en: "Split expenses with friends" },
-    description: {
-      fr: "Application React pour partager une addition : on choisit qui a payé, l'app calcule qui doit quoi.",
-      en: "React app to split a bill: pick who paid and it works out who owes what.",
-    },
-    art: "splitbill",
-    images: [TSplit],
-    category: "training",
-    technologies: ["React", "CSS", "JavaScript"],
-  },
+
 ];
 
 /* ------------------------------------------------------------------ */
