@@ -9,7 +9,15 @@ import { useId, type ReactNode } from "react";
  * product does. Canvas is 640×420 (same ratio as the original thumbnails).
  */
 
-export type ArtKey = "sonatrach" | "casnos" | "retain" | "loshmedia" | "evolveflows" | "splitbill";
+export type ArtKey =
+  | "sonatrach"
+  | "casnos"
+  | "retain"
+  | "loshmedia"
+  | "evolveflows"
+  | "splitbill"
+  | "haddar"
+  | "gigafitness";
 
 const W = 640;
 const H = 420;
@@ -675,6 +683,231 @@ function SplitBillArt() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/*  Boucherie Haddar — halal butcher & rotisserie website (FR / AR)     */
+/* ------------------------------------------------------------------ */
+
+function HaddarArt() {
+  const hue = "#e5484d";
+  const gold = "#d4a35a";
+  const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+  const cuts = [
+    { t: "Bœuf maturé", s: "Signature" },
+    { t: "Agneau", s: "Aïd & fêtes" },
+    { t: "Rôtisserie", s: "Maison" },
+  ];
+  return (
+    <Canvas hue={hue} label="Illustration : site vitrine bilingue d'une boucherie halal et rôtisserie à Paris">
+      {(ids) => (
+        <>
+          <Browser x={56} y={40} w={528} h={340} url="boucherie-haddar.fr" shadow={ids.shadow}>
+            {/* Site nav */}
+            <rect x={76} y={84} width={74} height={22} rx="6" fill={INK} />
+            <text x={113} y={99} textAnchor="middle" fontSize="10" fontWeight="700" fill={hue} style={{ fontFamily: SERIF }}>
+              Haddar
+            </text>
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={300 + i * 48} y={92} width="34" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
+            ))}
+            {/* Language switch FR / AR */}
+            <rect x={452} y={84} width={60} height={22} rx="11" fill="rgba(255,255,255,0.06)" stroke={STROKE} />
+            <rect x={455} y={87} width={26} height={16} rx="8" fill={INK} />
+            <text x={468} y={98.5} textAnchor="middle" fontSize="8" fontWeight="700" fill="#111">
+              FR
+            </text>
+            <text x={496} y={99} textAnchor="middle" fontSize="9" fill={MUTED}>
+              ع
+            </text>
+            <rect x={520} y={84} width={44} height={22} rx="11" fill={hue} />
+            <path d="M535 91 q0 7 7 9 l2 -2 l-3 -2 l-1 1 q-3 -1 -4 -4 l1 -1 l-2 -3 z" fill="#fff" />
+            {/* Hero copy */}
+            <Pill x={76} y={126} w={124} text="100 % halal certifié" color={gold} />
+            <text x={76} y={174} fontSize="27" fontWeight="600" fill={INK} style={{ fontFamily: SERIF }}>
+              L&apos;art de la viande,
+            </text>
+            <text x={76} y={206} fontSize="27" fontStyle="italic" fill={gold} style={{ fontFamily: SERIF }}>
+              la noblesse du halal.
+            </text>
+            <rect x={76} y={222} width={230} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={76} y={235} width={180} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={76} y={254} width={124} height={28} rx="14" fill={hue} />
+            <text x={138} y={272} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#fff">
+              Nous trouver
+            </text>
+            <rect x={208} y={254} width={98} height={28} rx="14" fill="none" stroke="rgba(255,255,255,0.25)" />
+            <text x={257} y={272} textAnchor="middle" fontSize="9.5" fill={INK}>
+              Commander
+            </text>
+            {/* Signature card with flame */}
+            <rect x={346} y={124} width={218} height={160} rx="12" fill={CARD} stroke={STROKE} />
+            <circle cx={455} cy={192} r="46" fill={`url(#${ids.fade})`} />
+            <path
+              d="M455 160 c14 16 22 28 22 40 a22 22 0 0 1 -44 0 c0 -9 5 -16 10 -22 c1 8 4 12 8 13 c-2 -11 0 -21 4 -31 z"
+              fill={hue}
+            />
+            <path d="M455 196 c6 7 9 12 9 17 a9 9 0 0 1 -18 0 c0 -6 4 -11 9 -17 z" fill={gold} />
+            <text x={362} y={262} fontSize="11" fontWeight="600" fill={INK}>
+              Rôtisserie maison
+            </text>
+            <text x={362} y={276} fontSize="8.5" fill={MUTED}>
+              Poulets rôtis chaque jour
+            </text>
+            {/* Specialties row */}
+            {cuts.map((c, i) => (
+              <g key={c.t}>
+                <rect x={76 + i * 164} y={302} width={152} height={58} rx="10" fill={CARD} stroke={STROKE} />
+                <circle cx={98 + i * 164} cy={331} r="10" fill={i === 0 ? gold : hue} fillOpacity="0.2" />
+                <circle cx={98 + i * 164} cy={331} r="3.5" fill={i === 0 ? gold : hue} />
+                <text x={116 + i * 164} y={327} fontSize="10" fontWeight="600" fill={INK}>
+                  {c.t}
+                </text>
+                <text x={116 + i * 164} y={341} fontSize="8.5" fill={MUTED}>
+                  {c.s}
+                </text>
+              </g>
+            ))}
+          </Browser>
+          {/* Floating Google rating */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={446} y={20} width={162} height={56} rx="14" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <text x={462} y={55} fontSize="22" fontWeight="700" fill={INK}>
+              4,5
+            </text>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <path
+                key={i}
+                transform={`translate(${502 + i * 15} 34)`}
+                d="M6 0 l1.8 3.9 l4.2 .5 l-3.1 2.9 l.8 4.2 l-3.7 -2.1 l-3.7 2.1 l.8 -4.2 l-3.1 -2.9 l4.2 -.5 z"
+                fill={i < 4 ? gold : "rgba(255,255,255,0.25)"}
+              />
+            ))}
+            <text x={502} y={62} fontSize="8.5" fill={MUTED}>
+              Avis Google
+            </text>
+          </g>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Giga Fitness — gym website with class plannings & pricing           */
+/* ------------------------------------------------------------------ */
+
+function GigaFitnessArt() {
+  const hue = "#ffba00";
+  const COND = "Oswald, 'Arial Narrow', Impact, sans-serif";
+  const days = ["SAM", "DIM", "LUN", "MAR", "MER"];
+  const slots = [
+    [1, 0, 1, 1, 0],
+    [0, 1, 1, 0, 1],
+    [1, 1, 0, 1, 1],
+  ];
+  return (
+    <Canvas hue={hue} label="Illustration : site d'une salle de sport avec plannings, activités et tarifs">
+      {(ids) => (
+        <>
+          <Browser x={40} y={40} w={420} h={340} url="gigafitness.dz" shadow={ids.shadow}>
+            {/* Site nav */}
+            <text x={60} y={98} fontSize="14" fontWeight="700" fill={INK} letterSpacing="1" style={{ fontFamily: COND }}>
+              GIGA<tspan fill={hue}>FITNESS</tspan>
+            </text>
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={250 + i * 42} y={91} width="30" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
+            ))}
+            {/* Hero copy */}
+            <text x={60} y={130} fontSize="8.5" fontWeight="600" fill={hue} letterSpacing="1.2">
+              BIRKHADEM, ALGER
+            </text>
+            <text x={60} y={170} fontSize="34" fontWeight="700" fill={INK} style={{ fontFamily: COND }}>
+              PLUS FORT,
+            </text>
+            <text x={60} y={208} fontSize="34" fontWeight="700" fill={hue} style={{ fontFamily: COND }}>
+              CHAQUE SEMAINE.
+            </text>
+            <rect x={60} y={222} width={240} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={60} y={235} width={190} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={60} y={254} width={140} height={28} rx="6" fill={hue} />
+            <text x={130} y={272} textAnchor="middle" fontSize="9" fontWeight="700" fill="#111" letterSpacing="0.4">
+              SÉANCE D&apos;ESSAI
+            </text>
+            <rect x={208} y={254} width={96} height={28} rx="6" fill="none" stroke="rgba(255,255,255,0.25)" />
+            <text x={256} y={272} textAnchor="middle" fontSize="9" fontWeight="600" fill={INK} letterSpacing="0.4">
+              TARIFS
+            </text>
+            {/* Stats row */}
+            {[
+              { v: "27", l: "Activités" },
+              { v: "3 000 DA", l: "Dès / mois" },
+              { v: "31K", l: "Instagram" },
+            ].map((k, i) => (
+              <g key={k.l}>
+                <rect x={60 + i * 128} y={300} width={116} height={60} rx="10" fill={CARD} stroke={STROKE} />
+                <text x={74 + i * 128} y={330} fontSize="17" fontWeight="700" fill={INK} style={{ fontFamily: COND }}>
+                  {k.v}
+                </text>
+                <text x={74 + i * 128} y={347} fontSize="8.5" fill={MUTED}>
+                  {k.l}
+                </text>
+              </g>
+            ))}
+          </Browser>
+          {/* Floating planning card */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={416} y={88} width={196} height={246} rx="16" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <text x={432} y={116} fontSize="12" fontWeight="700" fill={INK} letterSpacing="0.6" style={{ fontFamily: COND }}>
+              PLANNING 2026-27
+            </text>
+            <Pill x={432} y={126} w={56} text="Femmes" color={hue} />
+            <rect x={494} y={126} width={56} height="18" rx="9" fill="rgba(255,255,255,0.06)" />
+            <text x={522} y={138.5} textAnchor="middle" fontSize="9" fill={MUTED}>
+              Hommes
+            </text>
+            {days.map((d, i) => (
+              <text key={d} x={446 + i * 34} y={168} textAnchor="middle" fontSize="8" fontWeight="600" fill={MUTED}>
+                {d}
+              </text>
+            ))}
+            {slots.map((row, r) =>
+              row.map((on, c) => (
+                <rect
+                  key={`${r}-${c}`}
+                  x={432 + c * 34}
+                  y={178 + r * 34}
+                  width="28"
+                  height="26"
+                  rx="6"
+                  fill={on ? hue : "rgba(255,255,255,0.05)"}
+                  fillOpacity={on ? (r === 1 && c === 2 ? 1 : 0.28) : 1}
+                />
+              )),
+            )}
+            {/* Booking via WhatsApp */}
+            <rect x={432} y={290} width={164} height={28} rx="14" fill="#25d366" fillOpacity="0.16" />
+            <circle cx={450} cy={304} r="6" fill="none" stroke="#25d366" strokeWidth="1.6" />
+            <text x={464} y={307.5} fontSize="9" fontWeight="600" fill="#25d366">
+              Réserver sur WhatsApp
+            </text>
+          </g>
+          {/* InBody badge */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={300} y={18} width={150} height={48} rx="14" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <circle cx={324} cy={42} r="11" fill={hue} fillOpacity="0.18" />
+            <path d="M317 42 h3 l2.5 -5 l3.5 10 l2.5 -5 h3" fill="none" stroke={hue} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <text x={342} y={39} fontSize="10" fontWeight="600" fill={INK}>
+              Bilan InBody
+            </text>
+            <text x={342} y={53} fontSize="8.5" fill={MUTED}>
+              Résultat en 15 s
+            </text>
+          </g>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
 const ART: Record<ArtKey, () => React.JSX.Element> = {
   sonatrach: SonatrachArt,
   casnos: CasnosArt,
@@ -682,6 +915,8 @@ const ART: Record<ArtKey, () => React.JSX.Element> = {
   loshmedia: LoshMediaArt,
   evolveflows: EvolveFlowsArt,
   splitbill: SplitBillArt,
+  haddar: HaddarArt,
+  gigafitness: GigaFitnessArt,
 };
 
 export function ProjectArt({ art }: { art: ArtKey }) {
