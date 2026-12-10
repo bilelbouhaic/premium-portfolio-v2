@@ -69,11 +69,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>
           <div className="flex items-center gap-3 text-[13px] text-subtle">
-            <span className="inline-flex items-center gap-1">
-              <Images className="h-3.5 w-3.5" aria-hidden="true" />
-              {project.images.length}
-              <span className="sr-only"> {t.projects.shots}</span>
-            </span>
+            {project.images.length > 0 && (
+              <span className="inline-flex items-center gap-1">
+                <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                {project.images.length}
+                <span className="sr-only"> {t.projects.shots}</span>
+              </span>
+            )}
             {project.link && (
               <a
                 href={project.link}
@@ -97,6 +99,20 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 /* ------------------------------------------------------------------ */
 
 function Gallery({ project }: { project: Project }) {
+  // No screenshots yet: show the illustrated cover instead of an empty carousel.
+  if (project.images.length === 0) {
+    return (
+      <div className="flex aspect-[16/10] w-full items-center justify-center bg-ink p-3 md:p-8 lg:aspect-auto lg:h-full">
+        <div className="aspect-[640/420] max-h-full w-full overflow-hidden rounded-2xl border border-line">
+          <ProjectArt art={project.art} />
+        </div>
+      </div>
+    );
+  }
+  return <ScreenshotGallery project={project} />;
+}
+
+function ScreenshotGallery({ project }: { project: Project }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(0);
   const total = project.images.length;

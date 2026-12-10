@@ -9,7 +9,15 @@ import { useId, type ReactNode } from "react";
  * product does. Canvas is 640×420 (same ratio as the original thumbnails).
  */
 
-export type ArtKey = "sonatrach" | "casnos" | "retain" | "loshmedia" | "evolveflows" | "splitbill";
+export type ArtKey =
+  | "sonatrach"
+  | "casnos"
+  | "retain"
+  | "loshmedia"
+  | "evolveflows"
+  | "douzepile"
+  | "haddar"
+  | "gigafitness";
 
 const W = 640;
 const H = 420;
@@ -578,97 +586,357 @@ function EvolveFlowsArt() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Split The Bill — split expenses between friends                     */
+/*  12'Pile — beauty & wellness booking marketplace (Algeria)           */
 /* ------------------------------------------------------------------ */
 
-function SplitBillArt() {
-  const hue = "#ffd60a";
-  const friends = [
-    { i: "S", n: "Sarah", t: "te doit 12 €", c: "#30d158", bg: "#5e5ce6" },
-    { i: "A", n: "Amine", t: "tu dois 8 €", c: "#ff453a", bg: "#ff9f0a" },
-    { i: "M", n: "Mehdi", t: "équilibré", c: MUTED, bg: "#64d2ff" },
-  ];
+function DouzePileArt() {
+  const hue = "#ff6fae";
+  const SERIF = "Fraunces, Georgia, 'Times New Roman', serif";
+  const cats = ["Barbershop", "Coiffure", "Spa", "Onglerie"];
+  const slots = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"];
   return (
-    <Canvas hue={hue} label="Illustration : application de partage d'addition entre amis">
+    <Canvas hue={hue} label="Illustration : plateforme de réservation de salons de beauté et barbiers en Algérie">
       {(ids) => (
         <>
-          {/* Receipt */}
-          <g transform="rotate(5 470 220)" filter={`url(#${ids.shadow})`}>
-            <path
-              d="M380 80 h180 v270 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 l-15 -9 l-15 9 z"
-              fill="#f5f5f0"
-            />
-            <text x={470} y={112} textAnchor="middle" fontSize="12" fontWeight="700" fill="#1c1c1e">
-              ADDITION
+          <Browser x={36} y={44} w={420} h={336} url="12pile.com" shadow={ids.shadow}>
+            {/* Site nav */}
+            <text x={56} y={100} fontSize="15" fontWeight="600" fill={INK} style={{ fontFamily: SERIF }}>
+              12&apos;Pile
             </text>
-            {[
-              ["Pizzas ×3", "36,00"],
-              ["Boissons", "14,00"],
-              ["Desserts", "10,00"],
-            ].map(([l, v], i) => (
-              <g key={l}>
-                <text x={398} y={148 + i * 24} fontSize="10" fill="#3a3a3c">
-                  {l}
+            {[0, 1].map((i) => (
+              <rect key={i} x={260 + i * 44} y={92} width="32" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
+            ))}
+            <rect x={354} y={84} width={82} height={22} rx="11" fill="none" stroke="rgba(255,255,255,0.25)" />
+            <text x={395} y={98.5} textAnchor="middle" fontSize="8.5" fontWeight="600" fill={INK}>
+              Professionnels
+            </text>
+            {/* Hero copy */}
+            <text x={56} y={146} fontSize="22" fontWeight="600" fill={INK} style={{ fontFamily: SERIF }}>
+              Réservez coiffure,
+            </text>
+            <text x={56} y={172} fontSize="22" fontWeight="600" fill={INK} style={{ fontFamily: SERIF }}>
+              barbier &amp; beauté,
+            </text>
+            <text x={56} y={198} fontSize="22" fontStyle="italic" fill={hue} style={{ fontFamily: SERIF }}>
+              à l&apos;heure pile.
+            </text>
+            {/* Search bar */}
+            <rect x={56} y={216} width={380} height={40} rx="20" fill={CARD} stroke="rgba(255,255,255,0.14)" />
+            <circle cx={76} cy={236} r="5" fill="none" stroke={MUTED} strokeWidth="1.5" />
+            <line x1={80} y1={240} x2={84} y2={244} stroke={MUTED} strokeWidth="1.5" strokeLinecap="round" />
+            <text x={92} y={239.5} fontSize="9.5" fill={MUTED}>
+              Que cherchez-vous ?
+            </text>
+            <line x1={230} y1={226} x2={230} y2={246} stroke={STROKE} />
+            <text x={242} y={239.5} fontSize="9.5" fill={MUTED}>
+              Alger
+            </text>
+            <rect x={354} y={221} width={78} height={30} rx="15" fill={INK} />
+            <text x={393} y={239.5} textAnchor="middle" fontSize="9" fontWeight="600" fill="#111">
+              Rechercher
+            </text>
+            {/* Category cards */}
+            {cats.map((c, i) => (
+              <g key={c}>
+                <rect x={56 + i * 96} y={274} width={88} height={86} rx="10" fill={CARD} stroke={STROKE} />
+                <text x={66 + i * 96} y={292} fontSize="7.5" fill={MUTED}>
+                  0{i + 1} / 09
                 </text>
-                <text x={542} y={148 + i * 24} textAnchor="end" fontSize="10" fill="#3a3a3c">
-                  {v}
+                <circle cx={100 + i * 96} cy={316} r="12" fill={hue} fillOpacity={i === 0 ? 0.32 : 0.14} />
+                <text x={66 + i * 96} y={350} fontSize="9.5" fontWeight="600" fill={INK}>
+                  {c}
                 </text>
               </g>
             ))}
-            <line x1={398} y1={214} x2={542} y2={214} stroke="#1c1c1e" strokeDasharray="3 3" strokeOpacity="0.5" />
-            <text x={398} y={238} fontSize="11" fontWeight="700" fill="#1c1c1e">
-              Total
+          </Browser>
+          {/* Booking app */}
+          <Phone x={428} y={30} w={184} h={364} shadow={ids.shadow}>
+            <text x={448} y={70} fontSize="13" fontWeight="600" fill={INK}>
+              Salon Yasmine
             </text>
-            <text x={542} y={238} textAnchor="end" fontSize="11" fontWeight="700" fill="#1c1c1e">
-              60,00 €
+            <text x={448} y={84} fontSize="8.5" fill={MUTED}>
+              Coiffure · Hydra, Alger
             </text>
-            <text x={470} y={292} textAnchor="middle" fontSize="30" fontWeight="700" fill="#1c1c1e" letterSpacing="-1">
-              ÷ 3
+            <rect x={446} y={96} width={148} height={40} rx="10" fill={CARD} stroke={STROKE} />
+            <text x={456} y={113} fontSize="9" fontWeight="600" fill={INK}>
+              Brushing
             </text>
-            <text x={470} y={314} textAnchor="middle" fontSize="9.5" fill="#6e6e73">
-              20,00 € chacun
+            <text x={456} y={127} fontSize="8" fill={MUTED}>
+              45 min
             </text>
-          </g>
-          {/* Phone */}
-          <Phone x={110} y={26} w={200} h={378} shadow={ids.shadow}>
-            <text x={132} y={70} fontSize="15" fontWeight="700" fill={INK}>
-              Split The Bill
+            <text x={584} y={120} textAnchor="end" fontSize="9" fontWeight="600" fill={INK}>
+              1 500 DA
             </text>
-            <text x={132} y={86} fontSize="9" fill={MUTED}>
-              Mes amis
+            <text x={448} y={158} fontSize="9" fontWeight="600" fill={INK}>
+              Jeudi 14
             </text>
-            {friends.map((f, i) => (
-              <g key={f.n}>
-                <rect x={124} y={100 + i * 54} width={172} height={46} rx="12" fill={CARD} />
-                <circle cx={146} cy={123 + i * 54} r="13" fill={f.bg} />
-                <text x={146} y={127.5 + i * 54} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">
-                  {f.i}
-                </text>
-                <text x={166} y={119 + i * 54} fontSize="10.5" fontWeight="600" fill={INK}>
-                  {f.n}
-                </text>
-                <text x={166} y={133 + i * 54} fontSize="9" fill={f.c}>
-                  {f.t}
-                </text>
-              </g>
-            ))}
-            {/* Split form */}
-            <rect x={124} y={268} width={172} height={118} rx="14" fill={CARD} />
-            <text x={138} y={290} fontSize="9.5" fontWeight="600" fill={INK}>
-              Partager avec Sarah
-            </text>
-            <text x={138} y={308} fontSize="8.5" fill={MUTED}>
-              Valeur de l&apos;addition
-            </text>
-            <rect x={138} y={314} width={144} height={22} rx="7" fill="rgba(255,255,255,0.06)" />
-            <text x={146} y={329} fontSize="10" fill={INK}>
-              60 €
-            </text>
-            <rect x={138} y={346} width={144} height={28} rx="14" fill={hue} />
-            <text x={210} y={364} textAnchor="middle" fontSize="10" fontWeight="700" fill="#1c1c1e">
-              Partager l&apos;addition
+            {slots.map((t, i) => {
+              const on = i === 2;
+              return (
+                <g key={t}>
+                  <rect
+                    x={446 + (i % 3) * 50}
+                    y={166 + Math.floor(i / 3) * 32}
+                    width="44"
+                    height="24"
+                    rx="8"
+                    fill={on ? hue : "rgba(255,255,255,0.06)"}
+                  />
+                  <text
+                    x={468 + (i % 3) * 50}
+                    y={181.5 + Math.floor(i / 3) * 32}
+                    textAnchor="middle"
+                    fontSize="8.5"
+                    fontWeight={on ? 700 : 400}
+                    fill={on ? "#1a0610" : MUTED}
+                  >
+                    {t}
+                  </text>
+                </g>
+              );
+            })}
+            <rect x={446} y={316} width={148} height={30} rx="15" fill={INK} />
+            <text x={520} y={334.5} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#111">
+              Réserver
             </text>
           </Phone>
+          {/* Reminder notification */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={300} y={306} width={176} height={54} rx="14" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <circle cx={326} cy={333} r="13" fill={hue} fillOpacity="0.18" />
+            <path d="M320 333 l4.5 4.5 l8 -9" fill="none" stroke={hue} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <text x={346} y={329} fontSize="10" fontWeight="600" fill={INK}>
+              RDV confirmé
+            </text>
+            <text x={346} y={344} fontSize="8.5" fill={MUTED}>
+              Rappel jeudi à 10:00
+            </text>
+          </g>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Boucherie Haddar — halal butcher & rotisserie website (FR / AR)     */
+/* ------------------------------------------------------------------ */
+
+function HaddarArt() {
+  const hue = "#e5484d";
+  const gold = "#d4a35a";
+  const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+  const cuts = [
+    { t: "Bœuf maturé", s: "Signature" },
+    { t: "Agneau", s: "Aïd & fêtes" },
+    { t: "Rôtisserie", s: "Maison" },
+  ];
+  return (
+    <Canvas hue={hue} label="Illustration : site vitrine bilingue d'une boucherie halal et rôtisserie à Paris">
+      {(ids) => (
+        <>
+          <Browser x={56} y={40} w={528} h={340} url="boucherie-haddar.fr" shadow={ids.shadow}>
+            {/* Site nav */}
+            <rect x={76} y={84} width={74} height={22} rx="6" fill={INK} />
+            <text x={113} y={99} textAnchor="middle" fontSize="10" fontWeight="700" fill={hue} style={{ fontFamily: SERIF }}>
+              Haddar
+            </text>
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={300 + i * 48} y={92} width="34" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
+            ))}
+            {/* Language switch FR / AR */}
+            <rect x={452} y={84} width={60} height={22} rx="11" fill="rgba(255,255,255,0.06)" stroke={STROKE} />
+            <rect x={455} y={87} width={26} height={16} rx="8" fill={INK} />
+            <text x={468} y={98.5} textAnchor="middle" fontSize="8" fontWeight="700" fill="#111">
+              FR
+            </text>
+            <text x={496} y={99} textAnchor="middle" fontSize="9" fill={MUTED}>
+              ع
+            </text>
+            <rect x={520} y={84} width={44} height={22} rx="11" fill={hue} />
+            <path d="M535 91 q0 7 7 9 l2 -2 l-3 -2 l-1 1 q-3 -1 -4 -4 l1 -1 l-2 -3 z" fill="#fff" />
+            {/* Hero copy */}
+            <Pill x={76} y={126} w={124} text="100 % halal certifié" color={gold} />
+            <text x={76} y={174} fontSize="27" fontWeight="600" fill={INK} style={{ fontFamily: SERIF }}>
+              L&apos;art de la viande,
+            </text>
+            <text x={76} y={206} fontSize="27" fontStyle="italic" fill={gold} style={{ fontFamily: SERIF }}>
+              la noblesse du halal.
+            </text>
+            <rect x={76} y={222} width={230} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={76} y={235} width={180} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={76} y={254} width={124} height={28} rx="14" fill={hue} />
+            <text x={138} y={272} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#fff">
+              Nous trouver
+            </text>
+            <rect x={208} y={254} width={98} height={28} rx="14" fill="none" stroke="rgba(255,255,255,0.25)" />
+            <text x={257} y={272} textAnchor="middle" fontSize="9.5" fill={INK}>
+              Commander
+            </text>
+            {/* Signature card with flame */}
+            <rect x={346} y={124} width={218} height={160} rx="12" fill={CARD} stroke={STROKE} />
+            <circle cx={455} cy={192} r="46" fill={`url(#${ids.fade})`} />
+            <path
+              d="M455 160 c14 16 22 28 22 40 a22 22 0 0 1 -44 0 c0 -9 5 -16 10 -22 c1 8 4 12 8 13 c-2 -11 0 -21 4 -31 z"
+              fill={hue}
+            />
+            <path d="M455 196 c6 7 9 12 9 17 a9 9 0 0 1 -18 0 c0 -6 4 -11 9 -17 z" fill={gold} />
+            <text x={362} y={262} fontSize="11" fontWeight="600" fill={INK}>
+              Rôtisserie maison
+            </text>
+            <text x={362} y={276} fontSize="8.5" fill={MUTED}>
+              Poulets rôtis chaque jour
+            </text>
+            {/* Specialties row */}
+            {cuts.map((c, i) => (
+              <g key={c.t}>
+                <rect x={76 + i * 164} y={302} width={152} height={58} rx="10" fill={CARD} stroke={STROKE} />
+                <circle cx={98 + i * 164} cy={331} r="10" fill={i === 0 ? gold : hue} fillOpacity="0.2" />
+                <circle cx={98 + i * 164} cy={331} r="3.5" fill={i === 0 ? gold : hue} />
+                <text x={116 + i * 164} y={327} fontSize="10" fontWeight="600" fill={INK}>
+                  {c.t}
+                </text>
+                <text x={116 + i * 164} y={341} fontSize="8.5" fill={MUTED}>
+                  {c.s}
+                </text>
+              </g>
+            ))}
+          </Browser>
+          {/* Floating Google rating */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={446} y={20} width={162} height={56} rx="14" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <text x={462} y={55} fontSize="22" fontWeight="700" fill={INK}>
+              4,5
+            </text>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <path
+                key={i}
+                transform={`translate(${502 + i * 15} 34)`}
+                d="M6 0 l1.8 3.9 l4.2 .5 l-3.1 2.9 l.8 4.2 l-3.7 -2.1 l-3.7 2.1 l.8 -4.2 l-3.1 -2.9 l4.2 -.5 z"
+                fill={i < 4 ? gold : "rgba(255,255,255,0.25)"}
+              />
+            ))}
+            <text x={502} y={62} fontSize="8.5" fill={MUTED}>
+              Avis Google
+            </text>
+          </g>
+        </>
+      )}
+    </Canvas>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Giga Fitness — gym website with class plannings & pricing           */
+/* ------------------------------------------------------------------ */
+
+function GigaFitnessArt() {
+  const hue = "#ffba00";
+  const COND = "Oswald, 'Arial Narrow', Impact, sans-serif";
+  const days = ["SAM", "DIM", "LUN", "MAR", "MER"];
+  const slots = [
+    [1, 0, 1, 1, 0],
+    [0, 1, 1, 0, 1],
+    [1, 1, 0, 1, 1],
+  ];
+  return (
+    <Canvas hue={hue} label="Illustration : site d'une salle de sport avec plannings, activités et tarifs">
+      {(ids) => (
+        <>
+          <Browser x={40} y={40} w={420} h={340} url="gigafitness.dz" shadow={ids.shadow}>
+            {/* Site nav */}
+            <text x={60} y={98} fontSize="14" fontWeight="700" fill={INK} letterSpacing="1" style={{ fontFamily: COND }}>
+              GIGA<tspan fill={hue}>FITNESS</tspan>
+            </text>
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={250 + i * 42} y={91} width="30" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
+            ))}
+            {/* Hero copy */}
+            <text x={60} y={130} fontSize="8.5" fontWeight="600" fill={hue} letterSpacing="1.2">
+              BIRKHADEM, ALGER
+            </text>
+            <text x={60} y={170} fontSize="34" fontWeight="700" fill={INK} style={{ fontFamily: COND }}>
+              PLUS FORT,
+            </text>
+            <text x={60} y={208} fontSize="34" fontWeight="700" fill={hue} style={{ fontFamily: COND }}>
+              CHAQUE SEMAINE.
+            </text>
+            <rect x={60} y={222} width={240} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={60} y={235} width={190} height="6" rx="3" fill="rgba(255,255,255,0.14)" />
+            <rect x={60} y={254} width={140} height={28} rx="6" fill={hue} />
+            <text x={130} y={272} textAnchor="middle" fontSize="9" fontWeight="700" fill="#111" letterSpacing="0.4">
+              SÉANCE D&apos;ESSAI
+            </text>
+            <rect x={208} y={254} width={96} height={28} rx="6" fill="none" stroke="rgba(255,255,255,0.25)" />
+            <text x={256} y={272} textAnchor="middle" fontSize="9" fontWeight="600" fill={INK} letterSpacing="0.4">
+              TARIFS
+            </text>
+            {/* Stats row */}
+            {[
+              { v: "27", l: "Activités" },
+              { v: "3 000 DA", l: "Dès / mois" },
+              { v: "31K", l: "Instagram" },
+            ].map((k, i) => (
+              <g key={k.l}>
+                <rect x={60 + i * 128} y={300} width={116} height={60} rx="10" fill={CARD} stroke={STROKE} />
+                <text x={74 + i * 128} y={330} fontSize="17" fontWeight="700" fill={INK} style={{ fontFamily: COND }}>
+                  {k.v}
+                </text>
+                <text x={74 + i * 128} y={347} fontSize="8.5" fill={MUTED}>
+                  {k.l}
+                </text>
+              </g>
+            ))}
+          </Browser>
+          {/* Floating planning card */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={416} y={88} width={196} height={246} rx="16" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <text x={432} y={116} fontSize="12" fontWeight="700" fill={INK} letterSpacing="0.6" style={{ fontFamily: COND }}>
+              PLANNING 2026-27
+            </text>
+            <Pill x={432} y={126} w={56} text="Femmes" color={hue} />
+            <rect x={494} y={126} width={56} height="18" rx="9" fill="rgba(255,255,255,0.06)" />
+            <text x={522} y={138.5} textAnchor="middle" fontSize="9" fill={MUTED}>
+              Hommes
+            </text>
+            {days.map((d, i) => (
+              <text key={d} x={446 + i * 34} y={168} textAnchor="middle" fontSize="8" fontWeight="600" fill={MUTED}>
+                {d}
+              </text>
+            ))}
+            {slots.map((row, r) =>
+              row.map((on, c) => (
+                <rect
+                  key={`${r}-${c}`}
+                  x={432 + c * 34}
+                  y={178 + r * 34}
+                  width="28"
+                  height="26"
+                  rx="6"
+                  fill={on ? hue : "rgba(255,255,255,0.05)"}
+                  fillOpacity={on ? (r === 1 && c === 2 ? 1 : 0.28) : 1}
+                />
+              )),
+            )}
+            {/* Booking via WhatsApp */}
+            <rect x={432} y={290} width={164} height={28} rx="14" fill="#25d366" fillOpacity="0.16" />
+            <circle cx={450} cy={304} r="6" fill="none" stroke="#25d366" strokeWidth="1.6" />
+            <text x={464} y={307.5} fontSize="9" fontWeight="600" fill="#25d366">
+              Réserver sur WhatsApp
+            </text>
+          </g>
+          {/* InBody badge */}
+          <g filter={`url(#${ids.shadow})`}>
+            <rect x={300} y={18} width={150} height={48} rx="14" fill="#1d1d20" stroke="rgba(255,255,255,0.12)" />
+            <circle cx={324} cy={42} r="11" fill={hue} fillOpacity="0.18" />
+            <path d="M317 42 h3 l2.5 -5 l3.5 10 l2.5 -5 h3" fill="none" stroke={hue} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <text x={342} y={39} fontSize="10" fontWeight="600" fill={INK}>
+              Bilan InBody
+            </text>
+            <text x={342} y={53} fontSize="8.5" fill={MUTED}>
+              Résultat en 15 s
+            </text>
+          </g>
         </>
       )}
     </Canvas>
@@ -681,7 +949,9 @@ const ART: Record<ArtKey, () => React.JSX.Element> = {
   retain: RetainArt,
   loshmedia: LoshMediaArt,
   evolveflows: EvolveFlowsArt,
-  splitbill: SplitBillArt,
+  douzepile: DouzePileArt,
+  haddar: HaddarArt,
+  gigafitness: GigaFitnessArt,
 };
 
 export function ProjectArt({ art }: { art: ArtKey }) {
