@@ -14,16 +14,25 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const description =
+  "Développeur Full Stack TypeScript à Paris : 12'Pile (SaaS de réservation beauté, Next.js, PWA, Android), Boucherie Haddar, Giga Fitness. Aujourd'hui chez Ubisoft.";
+
 export const metadata: Metadata = {
-  title: "Bouhaic Mehdi — Développeur Full Stack | Ubisoft",
-  description:
-    "Portfolio de Bouhaic Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
+  metadataBase: new URL("https://portfolio-plum-alpha-66.vercel.app"),
+  title: "Bouhaic Mehdi — Développeur Full Stack",
+  description,
   openGraph: {
     title: "Bouhaic Mehdi — Développeur Full Stack",
-    description:
-      "Portfolio de Bouhaic Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
+    description,
+    url: "/",
+    siteName: "Bouhaic Mehdi — Portfolio",
     type: "website",
     locale: "fr_FR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bouhaic Mehdi — Développeur Full Stack",
+    description,
   },
 };
 
