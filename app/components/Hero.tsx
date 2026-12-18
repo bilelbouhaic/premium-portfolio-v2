@@ -53,7 +53,8 @@ export default function Hero() {
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-  const [first, last] = profile.name.split(" ");
+  const [first, ...rest] = profile.name.split(" ");
+  const last = rest.join(" ");
 
   return (
     <section
