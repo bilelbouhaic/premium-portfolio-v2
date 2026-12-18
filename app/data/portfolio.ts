@@ -43,14 +43,14 @@ export type L<T = string> = Record<Locale, T>;
 /* ------------------------------------------------------------------ */
 
 export const profile = {
-  name: "Bouhaic Mehdi",
+  name: "Bouhaic Bilel Mehdi",
   email: "bilelbouhaic@gmail.com",
   phone: "0759251621",
   phoneDisplay: "07 59 25 16 21",
-  cv: { href: "/CV.pdf", fileName: "Bouhaic_Mehdi_CV.pdf" },
+  cv: { href: "/CV.pdf", fileName: "CV_Bouhaic_Bilel.pdf" },
   socials: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    github: "https://github.com/bilelbouhaic",
+    linkedin: "https://www.linkedin.com/in/bilel-bouhaic-940715203/",
   },
 } as const;
 
@@ -76,14 +76,14 @@ export const ui = {
     },
     hero: {
       status: "En poste chez Ubisoft",
-      statusRole: "Développeur CRM & Full Stack",
+      statusRole: "Assistant Développeur CRM & Full Stack",
       role: "Développeur Full Stack",
       pitch: "Je conçois des applications web rapides, fiables et faites pour durer.",
       education: "Mastère Expert Full Stack · Ynov Paris",
       ctaWork: "Voir mes projets",
       ctaCv: "Télécharger le CV",
       call: "M'appeler",
-      portraitAlt: "Portrait de Bouhaic Mehdi",
+      portraitAlt: "Portrait de Bouhaic Bilel Mehdi",
       scroll: "Faire défiler",
     },
     about: {
@@ -149,14 +149,14 @@ export const ui = {
     },
     hero: {
       status: "Currently at Ubisoft",
-      statusRole: "CRM & Full Stack Developer",
+      statusRole: "CRM & Full Stack Developer Assistant",
       role: "Full Stack Developer",
       pitch: "I build fast, reliable web applications made to last.",
       education: "Master's in Full Stack Development · Ynov Paris",
       ctaWork: "View my work",
       ctaCv: "Download CV",
       call: "Call me",
-      portraitAlt: "Portrait of Bouhaic Mehdi",
+      portraitAlt: "Portrait of Bouhaic Bilel Mehdi",
       scroll: "Scroll down",
     },
     about: {
@@ -343,7 +343,7 @@ export const skillsData: SkillGroup[] = [
       fr: "API, bases de données et pipelines solides.",
       en: "Robust APIs, databases and pipelines.",
     },
-    tags: ["C#", "ASP.NET", "Entity Framework", "SQL Server", "MySQL", "PostgreSQL", "SSIS", "SSAS"],
+    tags: ["Node.js", "Express", "C#", "ASP.NET", "Python", "PostgreSQL", "MySQL", "SQL Server", "Redis", "Docker", "SSIS"],
   },
   {
     key: "automation",

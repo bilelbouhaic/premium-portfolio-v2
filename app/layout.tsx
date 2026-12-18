@@ -15,13 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bouhaic Mehdi — Développeur Full Stack | Ubisoft",
+  title: "Bouhaic Bilel Mehdi — Développeur Full Stack | Ubisoft",
   description:
-    "Portfolio de Bouhaic Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
+    "Portfolio de Bouhaic Bilel Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
   openGraph: {
-    title: "Bouhaic Mehdi — Développeur Full Stack",
+    title: "Bouhaic Bilel Mehdi — Développeur Full Stack",
     description:
-      "Portfolio de Bouhaic Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
+      "Portfolio de Bouhaic Bilel Mehdi, Développeur Full Stack & Assistant Développeur CRM chez Ubisoft.",
     type: "website",
     locale: "fr_FR",
   },
